@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDE Compiladores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Analisador Sintático Top-Down Preditivo Tabular</h1>
+        <p>Gabriel Tobaldini e João Vitor Carniel</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="abrirAba(event, 'tab1')">Gramática e Conjuntos</button>
+        <button class="tab-btn" onclick="abrirAba(event, 'tab2')">Tabela e Análise</button>
+    </div>
+
+    <div id="tab1" class="tab-content active">
+        <div class="grid-layout">
+            <div class="grammar-section">
+                <h2>Gramática</h2>
+                <ul>
+                    <li><strong>S</strong> ::= aAc | bBa | caA</li>
+                    <li><strong>A</strong> ::= abS | ba</li>
+                    <li><strong>B</strong> ::= cbC | ε</li>
+                    <li><strong>C</strong> ::= aB | bBA | cAa</li>
+                </ul>
+            </div>
+            <div>
+                <h2>Conjuntos FIRST e FOLLOW</h2>
+                <table>
+                    <tr><th>Não-Terminal</th><th>FIRST</th><th>FOLLOW</th></tr>
+                    <tr><td>S</td><td>{ a, b, c }</td><td>{ a, c, $ }</td></tr>
+                    <tr><td>A</td><td>{ a, b }</td><td>{ a, c, $ }</td></tr>
+                    <tr><td>B</td><td>{ c, ε }</td><td>{ a, b }</td></tr>
+                    <tr><td>C</td><td>{ a, b, c }</td><td>{ a, b }</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab2" class="tab-content">
+        <h2>Tabela de Parsing (M)</h2>
+        <table>
+            <tr>
+                <th></th><th>a</th><th>b</th><th>c</th><th>$</th>
+            </tr>
+            <tr>
+                <th>S</th>
+                <td>S &rarr; aAc</td>
+                <td>S &rarr; bBa</td>
+                <td>S &rarr; caA</td>
+                <td></td>
+            </tr>
+            <tr>
+                <th>A</th>
+                <td>A &rarr; abS</td>
+                <td>A &rarr; ba</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <th>B</th>
+                <td>B &rarr; ε</td>
+                <td>B &rarr; ε</td>
+                <td>B &rarr; cbC</td>
+                <td></td>
+            </tr>
+            <tr>
+                <th>C</th>
+                <td>C &rarr; aB</td>
+                <td>C &rarr; bBA</td>
+                <td>C &rarr; cAa</td>
+                <td></td>
+            </tr>
+        </table>
+
+        <div class="controls">
+            <h2>Entrada do Analisador</h2>
+            <div class="input-group">
+                <input type="text" id="entradaSentenca" placeholder="Digite a sentença (ex: abca, ba, cbcaa)">
+                <button class="btn-parse" onclick="iniciarAnalise()">Analisar Sentença</button>
+                <button class="btn-generate" onclick="gerarSentencaAleatoria()">Gerar Sentença</button>
+            </div>
+        </div>
+
+        <div id="mensagemResultado"></div>
+
+        <div class="log-area">
+            <table id="tabelaLog" style="display:none;">
+                <thead>
+                    <tr>
+                        <th>Pilha</th>
+                        <th>Entrada Restante</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="corpoLog"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="JS/script.js"></script>
+</body>
+</html>
